@@ -24,4 +24,4 @@ La infraestructura se orquesta mediante Docker Compose con el nombre de proyecto
 1. Clona el repositorio y entra en la carpeta del proyecto:
    ```bash
    git clone <URL_DEL_REPOSITORIO>
-   cd mapping-sanbartolome
+   cd mapping-sanbartolome 
