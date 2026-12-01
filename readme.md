@@ -1,27 +1,29 @@
 # Mapping San Bartolomé – Fase 2
 
-Proyecto de despliegue y personalización de una aplicación web en **WordPress** sobre **Docker Compose** para dar a conocer el municipio de **San Bartolomé** (Lanzarote, Islas Canarias) y dos de sus puntos de interés (POI) con geolocalización interactiva.
+**Autor:** Pablo  
+**Módulo / Práctica:** UT2.A6 – Proyecto Mapping San Bartolomé (Fase 2) – 2.º SMR  
+**Repositorio:** `mapping-sanbartolome`
 
-## Autor y contexto
-- **Autor:** Pablo
-- **Práctica:** UT2.A6 – Proyecto Mapping San Bartolomé (Fase 2) – 2.º SMR
-- **Repositorio:** `mapping-sanbartolome`
+---
 
-## Descripción del proyecto y diseño
-Aplicación web desarrollada en WordPress con una portada (`Inicio`) adaptada a ordenador y dispositivo móvil, junto con dos páginas dedicadas a puntos de interés reales de San Bartolomé (**Casa Mayor Guerra** y **Monumento al Campesino**) y mapas interactivos mediante **Leaflet Map**.
+## Descripción de la aplicación
+**Mapping San Bartolomé** es una aplicación web desarrollada en **WordPress** y desplegada sobre **Docker Compose** cuyo objetivo es difundir el patrimonio histórico, cultural, arquitectónico y paisajístico del municipio de **San Bartolomé** (Lanzarote, Islas Canarias).
 
-- **Diseño y estética:** basado en la propuesta de diseño en Figma (tema, paleta cromática en tonos verde bosque y arena, tipografía, cabecera y menú de navegación).
+El portal cuenta con una página principal estática (`Inicio`) con identidad visual inspirada en los tonos verde bosque, arena y terracota de la propuesta de diseño, junto con fichas individuales para dos puntos de interés (POI) reales del municipio integradas con geolocalización interactiva.
 
-## Arquitectura de servicios desplegados
-La infraestructura se orquesta mediante Docker Compose con el nombre de proyecto `mapping_sanbartolome`:
+---
 
-- **WordPress (`wordpress:latest`):** servidor web y CMS accesible en `http://localhost:8085` (`WP_PORT`), conectado a la base de datos y con persistencia en el volumen `wp_data`.
-- **Base de datos (`mysql8` / servicio `database`):** almacena los datos de WordPress en la base de datos `wordpress_sanbartolome` (`WP_DB_NAME`) con persistencia en disco.
-- **phpMyAdmin (`phpmyadmin`):** administración visual de base de datos en `http://localhost:8082`.
-- **Servicios adicionales del entorno:** servidor web auxiliar, Redis y utilidades heredadas del entorno LAMP base.
+## Arquitectura de los servicios desplegados
+La infraestructura se orquesta mediante Docker Compose bajo el proyecto `mapping_sanbartolome`:
 
-## Instalación y ejecución
-1. Clona el repositorio y entra en la carpeta del proyecto:
+- **WordPress (`wordpress:latest`):** servidor web y gestor de contenidos accesible en `http://localhost:8085`, conectado a la base de datos y con persistencia en volumen Docker.
+- **Base de datos (`mysql:8.0` / servicio `database`):** almacena la información del sitio en la base de datos `wordpress_sanbartolome` con persistencia en disco.
+- **phpMyAdmin (`phpmyadmin`):** herramienta web para la administración visual de la base de datos accesible en `http://localhost:8082`.
+
+---
+
+## Instrucciones de instalación y ejecución
+1. Clona el repositorio y accede al directorio del proyecto:
    ```bash
    git clone [https://github.com/Fosquit0/mapping-sanbartolome.git](https://github.com/Fosquit0/mapping-sanbartolome.git)
    cd mapping-sanbartolome
